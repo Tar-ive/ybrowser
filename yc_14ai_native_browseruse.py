@@ -185,7 +185,7 @@ This enhanced approach specifically addresses navigation failures and modal text
         
         payload = {
             'task': instructions,
-            'llm_model': 'gpt-4o-mini',  # Reliable model for complex tasks
+            'llm_model': 'claude-sonnet-4-20250514',  # Use successful 14.ai model
             'max_agent_steps': 25,  # Allow more steps for complete application
             'enable_public_share': True,  # Enable shareable execution URLs
             'use_proxy': True,  # Enable proxy for better modal handling
@@ -248,7 +248,7 @@ This enhanced approach specifically addresses navigation failures and modal text
         print(f"   - Extended timeouts: TypeTextEvent=45s, ClickEvent=30s, NavigateToUrl=45s")
         print(f"   - Multi-strategy text input: Enabled (automatic fallbacks)")
         print(f"   - Watchdog error recovery: Active")
-        print(f"   - Model: GPT-4o-mini (optimized for complex tasks)")
+        print(f"   - Model: claude-sonnet-4-20250514 (proven successful model from 14.ai)")
         print()
         
         try:

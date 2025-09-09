@@ -64,7 +64,7 @@ Use the proven navigation flow - be patient with modal text input.
         # Create minimal task
         task = client.tasks.create_task(
             task=simple_prompt,
-            llm="claude-sonnet-4-20250514", 
+            llm="claude-sonnet-4-20250514",  # Use successful 14.ai model
             start_url="https://www.workatastartup.com/jobs",  # Start with jobs page (proven pattern)
             max_steps=20,  # Allow more steps for login + application
             thinking=False,  # Save tokens
