@@ -1,0 +1,54 @@
+{
+  "name": "YC Login and Apply - Minimal Workflow",
+  "description": "Simple workflow for YC login with tarive22@gmail.com and company applications",
+  "version": "1.0.0",
+  "credentials": {
+    "email": "tarive22@gmail.com",
+    "password": "${YC_PASSWORD}"
+  },
+  "workflow": {
+    "login_flow": {
+      "start_url": "https://account.ycombinator.com/",
+      "steps": [
+        {
+          "action": "fill_field",
+          "selector": "input[name='username'], input[id='ycid-input']",
+          "value": "tarive22@gmail.com",
+          "description": "Enter email"
+        },
+        {
+          "action": "fill_field", 
+          "selector": "input[name='password'], input[id='password-input']",
+          "value": "${YC_PASSWORD}",
+          "description": "Enter password"
+        },
+        {
+          "action": "click",
+          "selector": "button[type='submit'], .login-button",
+          "description": "Click login button"
+        },
+        {
+          "action": "wait_for_url",
+          "url_contains": "workatastartup.com",
+          "description": "Wait for redirect to job board"
+        }
+      ]
+    },
+    "application_flow": {
+      "steps": [
+        {
+          "action": "navigate",
+          "url": "https://www.workatastartup.com/jobs",
+          "description": "Go to job listings"
+        },
+        {
+          "action": "search_and_apply",
+          "search_terms": ["summer intern", "software engineer", "backend", "frontend"],
+          "apply_to_companies": ["Browser Use", "any relevant startups"],
+          "application_message": "Hi! I'm Saksham, a CS student at Texas State University. I'm passionate about building AI agents and scalable systems. I've worked on reinforcement learning systems for TPU optimization at Google and built healthcare AI systems. I'm excited about the opportunity to contribute to innovative startups in the YC ecosystem. Looking forward to discussing how I can add value to your team!",
+          "description": "Apply to relevant positions"
+        }
+      ]
+    }
+  }
+}
