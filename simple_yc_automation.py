@@ -35,16 +35,24 @@ def simple_yc_application():
     
     # Ultra-simple prompt - minimal tokens
     simple_prompt = f"""
-Login to YC job board and apply to the Kastle Founder Intern position.
+Apply to the Kastle Founder Intern position using the successful YC navigation pattern.
 
-1. Go to https://account.ycombinator.com/
-2. Login: {YC_EMAIL} / {YC_PASSWORD}
-3. Go directly to: https://www.workatastartup.com/jobs/78885
-4. Apply to the Kastle Founder Intern position
+PHASE 1: NAVIGATION & LOGIN
+1. Go to https://www.workatastartup.com/jobs
+2. Click "Log In" button (if not already logged in)
+3. Enter credentials: {YC_EMAIL} / {YC_PASSWORD}
+4. Submit login and wait for jobs dashboard
 
-Application message: "Hi! I'm Saksham, a CS student at Texas State University. I'm relentlessly resourceful with strong technical skills in Python and AI/ML. I learn fast and move faster - perfect for your autonomous, fast-paced environment. I've built automation systems and AI tools, and I'm excited to ship real products while working directly with founders at Kastle!"
+PHASE 2: JOB ACCESS
+5. Navigate directly to: https://www.workatastartup.com/jobs/78885
+6. Review Kastle Founder Intern job details
+7. Click "Apply" to open application modal
 
-Be efficient - go directly to the job and apply.
+PHASE 3: APPLICATION
+8. Fill application with: "Hi! I'm Saksham, a CS student at Texas State University. I'm relentlessly resourceful with strong technical skills in Python and AI/ML. I learn fast and move faster - perfect for your autonomous, fast-paced environment. I've built automation systems and AI tools, and I'm excited to ship real products while working directly with founders at Kastle!"
+9. Submit application
+
+Use the proven navigation flow - be patient with modal text input.
     """
     
     print(f"🚀 Kastle Founder Intern Application")
@@ -57,8 +65,8 @@ Be efficient - go directly to the job and apply.
         task = client.tasks.create_task(
             task=simple_prompt,
             llm="claude-sonnet-4-20250514", 
-            start_url="https://www.workatastartup.com/jobs/78885",  # Go directly to job
-            max_steps=15,  # Keep it short - direct application
+            start_url="https://www.workatastartup.com/jobs",  # Start with jobs page (proven pattern)
+            max_steps=20,  # Allow more steps for login + application
             thinking=False,  # Save tokens
             vision=True,
             highlight_elements=False  # Save tokens

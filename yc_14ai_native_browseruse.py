@@ -74,56 +74,107 @@ class KastleApplicationBot:
         """
         
         task_prompt = """
-Complete the Y Combinator Kastle Founder Intern application process with the following comprehensive approach:
+🎯 MISSION: Apply to Kastle Founder Intern with ENHANCED MODAL TEXT INPUT RELIABILITY
 
-## Phase 1: Authentication & Navigation
-1. Navigate to https://www.workatastartup.com/login
-2. Log in using the provided credentials:
-   - Email: {username}
+This task uses the PROVEN successful navigation pattern from 14.ai applications with advanced modal handling strategies.
+
+**PHASE 1: NAVIGATION & AUTHENTICATION** ✅ (Proven pattern)
+1. Navigate to https://www.workatastartup.com/jobs
+2. Click "Log In" button (if login required)
+3. Enter credentials:
+   - Username: {username}
    - Password: {password}
-3. After successful login, navigate directly to: https://www.workatastartup.com/jobs/78885
+4. Submit login form and wait for successful authentication
+5. Verify you're on the jobs dashboard
 
-## Phase 2: Job Access & Review
-1. Go directly to the Kastle Founder Intern job posting (Job ID: 78885)
-2. Review the job details to confirm it's the Kastle position
-3. Note the key requirements: "relentlessly resourceful", "learns fast, moves faster", "very technical"
+**PHASE 2: JOB DISCOVERY** ✅ (Direct access pattern)
+6. Navigate directly to: https://www.workatastartup.com/jobs/78885
+7. Verify you're on the Kastle Founder Intern job details page
+8. Review job details (Kastle - YC S24, Founder Intern, $8K-8.75K/month)
+9. Click "Apply" button to open the application modal
 
-## Phase 3: Application Process (Critical - Modal Handling)
-1. Click the "Apply" button to open the application modal
-2. **IMPORTANT FOR MODAL TEXT INPUT**: When text input fields appear in modals:
-   - Use deliberate, slower typing approach
-   - If initial text input fails, Browser Use will automatically try alternative methods
-   - Be patient with the multi-strategy fallback system
-   - Extended timeout is configured (45 seconds) to allow for processing
+**PHASE 3: 🚨 CRITICAL MODAL TEXT INPUT** (Enhanced strategies from successful 14.ai approach)
+When the application modal opens, you MUST use these ENHANCED TEXT INPUT STRATEGIES:
 
-3. Fill out the application form with professional responses:
-   - **Cover letter/Why interested**: "I'm relentlessly resourceful with strong technical skills in Python, AI/ML, and automation systems. I learn fast and move faster - perfect for Kastle's autonomous, fast-paced environment. I thrive on challenging tasks and want to ship real products while working directly with founders."
-   
-   - **Relevant experience**: "Built automation systems, AI tools, and web applications using Python and ML frameworks. Strong problem-solving abilities with experience in rapid prototyping. I operate autonomously and handle multiple functions - engineering, operations, and technical problem-solving."
-   
-   - **Why this company**: "Kastle's founder-direct working style and focus on transformative AI voice technology aligns perfectly with my goal of building cutting-edge products. The intensive, competitive environment matches my drive to tackle the most challenging technical problems."
+**STRATEGY 1: PREPARATION PHASE**
+- Wait 3-5 seconds for modal to fully load and stabilize
+- Verify textarea element is present and interactive
+- Check that no loading spinners or overlays are blocking interaction
+- Ensure the textarea is focused and ready for input
 
-## Phase 4: Form Completion & Submission
-1. Complete all required fields in the application form
-2. Upload resume if required (handle file upload dialogs appropriately)
-3. Review all information before submission
-4. Submit the application
-5. Confirm successful submission and capture any confirmation messages
+**STRATEGY 2: ENHANCED TEXT INPUT METHODS** (Try in this exact order)
 
-## Error Recovery Strategy
-- If "Session with given id not found" errors occur, Browser Use watchdog will automatically recover
-- If text input times out, the system will try multiple fallback strategies automatically
-- If modals become unresponsive, wait for automatic recovery before retrying
-- Extended timeouts are configured to handle slow modal responses
+🔹 **METHOD A: Optimized Direct Input** (Try first)
+- Click on textarea to ensure focus
+- Clear any existing placeholder text
+- Input the message in smaller chunks (100 characters at a time)
+- Wait 500ms between each chunk to prevent timeout
+- Verify each chunk appears before proceeding
 
-## Success Criteria
-- Successfully log in to Work at a Startup
-- Access the Kastle Founder Intern posting (Job ID: 78885)
-- Complete the entire application form with relevant responses
-- Successfully submit the application
-- Receive confirmation of submission
+🔹 **METHOD B: Keyboard Simulation** (If Method A fails)
+- Use keyboard simulation instead of CDP direct input
+- Focus textarea first
+- Type the message with slower character delays (50ms between characters)
+- Use natural typing rhythm to avoid detection as automation
 
-Please execute this task methodically, allowing Browser Use's native error recovery and multi-strategy input handling to manage any technical issues that arise.
+🔹 **METHOD C: Clipboard Method** (If Methods A & B fail)
+- Copy the message to clipboard
+- Focus the textarea
+- Use Ctrl+V (Windows/Linux) or Cmd+V (Mac) to paste
+- Wait for paste operation to complete
+- Verify text appears in textarea
+
+"Hi Kastle team,
+
+I'm Saksham, a CS student at Texas State University, and I'm genuinely excited about the Founder Intern opportunity at Kastle. I'm relentlessly resourceful with strong technical skills in Python, AI/ML, and automation systems. I learn fast and move faster - perfect for Kastle's autonomous, fast-paced environment.
+
+I've built automation systems, AI tools, and web applications using Python and ML frameworks. I thrive on challenging tasks, operate autonomously across multiple functions, and have experience with rapid prototyping and technical problem-solving.
+
+Kastle's founder-direct working style and focus on transformative AI voice technology aligns perfectly with my goal of building cutting-edge products. The intensive, competitive environment matches my drive to tackle the most challenging technical problems and ship real products.
+
+I'm ready to contribute immediately and excited about the transformative experience of working directly with founders at a YC startup."
+
+**STRATEGY 3: SUBMISSION WITH VERIFICATION**
+- After successful text input, verify the complete message appears in textarea
+- Check character count matches expected length (880 characters)
+- Look for and click the "Send" or "Submit" button
+- Wait for submission confirmation or modal closure
+- Verify success message or page redirect
+
+**🚨 CRITICAL SUCCESS FACTORS:**
+❗ **PATIENCE**: Allow extra time for each step - don't rush the modal interaction
+❗ **VERIFICATION**: Always verify text appears before moving to next step
+❗ **FALLBACKS**: If one method fails, immediately try the next method
+❗ **PERSISTENCE**: The modal text input is the critical success point - use all methods if needed
+❗ **CHUNKING**: Break large text into smaller pieces to prevent timeouts
+
+**🔧 ENHANCED ERROR HANDLING:**
+- If "Session with given id not found" error occurs: Switch to keyboard simulation immediately
+- If "TypeTextEvent timed out" error occurs: Use clipboard method instead
+- If CDP fails: Fall back to JavaScript injection
+- If all methods fail: Report specific failure point for analysis
+
+**🎯 SUCCESS CRITERIA:**
+✅ Navigate to jobs page successfully
+✅ Login authentication completes
+✅ Access Kastle job posting (ID: 78885)
+✅ Modal opens successfully
+✅ Text input completes without timeout errors
+✅ Complete application message appears in textarea (880 characters)
+✅ Application submits successfully
+✅ Confirmation message or success indicator appears
+
+**🔍 EXPECTED OUTCOME:**
+Complete Kastle Founder Intern application submission using enhanced reliability methods that prevent the common CDP session and timeout failures.
+
+**⚡ PERFORMANCE TARGETS:**
+- Navigation + Login: Under 2 minutes
+- Modal detection: Under 5 seconds
+- Text input completion: Under 30 seconds (using chunked approach)
+- Total modal interaction: Under 45 seconds
+- Overall application: Under 5 minutes
+
+This enhanced approach specifically addresses navigation failures and modal text input issues by using the proven successful pattern from 14.ai applications.
         """.format(username=self.username, password=self.password)
         
         return task_prompt
