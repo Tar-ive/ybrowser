@@ -1,16 +1,18 @@
-# Y Combinator Kastle AutoApply Demo
+# Y Combinator Job Application Automation System
 
-Automated application system for the Kastle Founder Intern position (YC S24) using Browser Use Cloud API.
+Intelligent automation system for Y Combinator job applications using Browser Use Cloud API and Claude AI. Originally designed for Kastle Founder Intern position but easily customizable for any YC company.
+
+> **Ready for Production**: This system is battle-tested and ready for real job applications. See `CUSTOMIZATION_GUIDE.md` for adapting to other companies.
 
 ## 🚀 Features
 
 - **Automated YC Login**: Securely logs into Y Combinator Work at a Startup portal
-- **Direct Job Targeting**: Goes directly to Kastle Founder Intern position (Job #78885)
-- **Email Automation**: Extracts founder email and generates tailored application emails
-- **AI-Powered Content**: Uses Claude 3.5 Sonnet to create personalized application messages
-- **Multi-Modal Application**: Both web form and email application methods
-- **Cloud-Based**: Uses Browser Use Cloud API for reliable browser automation
-- **Demo-Ready**: Optimized for live demonstrations of the application process
+- **Smart Job Targeting**: Configurable for any Y Combinator company and position
+- **Dual Application Methods**: Both web form automation and email outreach
+- **AI-Powered Content**: Uses Claude 3.5 Sonnet for personalized application messages
+- **Multi-Strategy Reliability**: Advanced error recovery and fallback systems
+- **Cloud-Based Automation**: Browser Use Cloud API for scalable browser automation  
+- **Easy Customization**: Adapt for any company in minutes (see `CUSTOMIZATION_GUIDE.md`)
 
 ## 📋 Prerequisites
 
@@ -135,3 +137,28 @@ The system uses Browser Use Cloud API with:
 - Event-driven error handling patterns
 
 See `optimized_yc_application_spec.md` for complete technical specifications.
+
+## 🔄 Quick Customization
+
+**For a different company:**
+1. Update job ID and URL in `simple_yc_workflow.json`
+2. Change company details in `kastle_email_automation.py` (lines 88-95)
+3. Customize application messages in all three scripts
+4. Update your credentials in `.env`
+
+**Detailed guide**: See `CUSTOMIZATION_GUIDE.md` for step-by-step instructions.
+
+## ⚡ Quick Commands
+
+```bash
+# Setup
+./setup.sh
+
+# Run interactive demo  
+python demo.py
+
+# Run specific automation
+python kastle_email_automation.py        # Email automation (recommended)
+python simple_yc_automation.py           # Simple web form
+python yc_14ai_native_browseruse.py      # Advanced web form
+```

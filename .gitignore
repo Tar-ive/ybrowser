@@ -3,6 +3,16 @@
 *.key
 *.pem
 
+# Generated application files
+*_application_email.txt
+kastle_application_email.txt
+application_*.txt
+
+# API responses and temp data
+api_responses/
+temp_data/
+*.session
+
 # Python
 __pycache__/
 *.py[cod]
@@ -29,6 +39,7 @@ wheels/
 venv/
 env/
 ENV/
+.venv
 
 # IDE
 .vscode/
@@ -49,3 +60,7 @@ screenshots/
 recordings/
 *.mp4
 *.gif
+
+# Local config overrides
+config.local.*
+.local/
