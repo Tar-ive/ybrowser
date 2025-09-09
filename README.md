@@ -6,7 +6,9 @@ Automated application system for the Kastle Founder Intern position (YC S24) usi
 
 - **Automated YC Login**: Securely logs into Y Combinator Work at a Startup portal
 - **Direct Job Targeting**: Goes directly to Kastle Founder Intern position (Job #78885)
-- **Intelligent Application**: Submits tailored applications highlighting "relentlessly resourceful" traits
+- **Email Automation**: Extracts founder email and generates tailored application emails
+- **AI-Powered Content**: Uses OpenAI to create personalized application messages
+- **Multi-Modal Application**: Both web form and email application methods
 - **Cloud-Based**: Uses Browser Use Cloud API for reliable browser automation
 - **Demo-Ready**: Optimized for live demonstrations of the application process
 
@@ -41,6 +43,11 @@ Automated application system for the Kastle Founder Intern position (YC S24) usi
    python yc_14ai_native_browseruse.py
    ```
 
+5. **Run Email Demo** (Extract email & generate tailored application):
+   ```bash
+   python kastle_email_automation.py
+   ```
+
 ## 🔧 Configuration
 
 Edit `.env` file:
@@ -48,12 +55,20 @@ Edit `.env` file:
 YC_USERNAME=your_email@gmail.com
 YC_PW=your_password
 BROWSER_USE_API_KEY=your_api_key
+
+# Optional - for AI email generation
+OPENAI_API_KEY=your_openai_key
+
+# Optional - for automatic email sending
+SMTP_EMAIL=your_email@gmail.com
+SMTP_APP_PASSWORD=your_app_password
 ```
 
 ## 📁 Files
 
 - `simple_yc_automation.py` - Basic Kastle application script (minimal token usage)
 - `yc_14ai_native_browseruse.py` - Advanced Kastle application with error recovery
+- `kastle_email_automation.py` - Email extraction and AI-powered application generator
 - `simple_yc_workflow.json` - Kastle application workflow configuration
 - `optimized_yc_application_spec.md` - Technical specifications
 - `.env.example` - Environment template
@@ -78,6 +93,16 @@ python yc_14ai_native_browseruse.py
 - Enhanced error recovery mechanisms
 - Extended timeout configurations
 - Detailed progress monitoring
+
+### Email Demo
+```bash
+python kastle_email_automation.py
+```
+- Extracts Kastle founder email using Browser Use
+- Generates tailored application email with OpenAI
+- Follows Kastle's preferred application method
+- Options for automatic sending or manual review
+- Professional email formatting and delivery
 
 ## 🛡️ Security Notes
 

@@ -56,9 +56,10 @@ def show_demo_menu():
     print("Choose your demo:")
     print("1. 🎯 Simple Demo - Direct Kastle application (minimal tokens)")
     print("2. 🔧 Advanced Demo - Kastle application with full error recovery")
-    print("3. 📋 View Specifications - Technical implementation details")
-    print("4. ⚙️  Test Configuration - Verify API connectivity")
-    print("5. 🚪 Exit")
+    print("3. 📧 Email Demo - Extract founder email & generate tailored application")
+    print("4. 📋 View Specifications - Technical implementation details")
+    print("5. ⚙️  Test Configuration - Verify API connectivity")
+    print("6. 🚪 Exit")
     print()
 
 def run_simple_demo():
@@ -77,6 +78,41 @@ def run_simple_demo():
         try:
             from simple_yc_automation import simple_yc_application
             simple_yc_application()
+        except Exception as e:
+            print(f"❌ Demo failed: {e}")
+    else:
+        print("Demo cancelled")
+
+def run_email_demo():
+    """Run the email automation demo."""
+    print("\n📧 Starting Email Demo...")
+    print("=" * 40)
+    print("This demo will:")
+    print("• Extract Kastle founder email using Browser Use")
+    print("• Generate tailored email using OpenAI (or template)")
+    print("• Option to send automatically or save for manual sending")
+    print("• Follow Kastle's preference: 'email us: founders at kastle dot ai'")
+    print()
+    
+    confirm = input("Continue with email automation demo? (y/N): ").strip().lower()
+    if confirm in ['y', 'yes']:
+        try:
+            from kastle_email_automation import KastleEmailAutomation
+            automation = KastleEmailAutomation()
+            
+            # Ask about automatic sending
+            auto_send = input("Send email automatically? (y/N): ").strip().lower()
+            send_auto = auto_send in ['y', 'yes']
+            
+            if send_auto and not automation.smtp_email:
+                print("⚠️ SMTP not configured, will save for manual sending")
+                send_auto = False
+            
+            result = automation.run_complete_automation(send_auto)
+            
+            print(f"\n✅ Email automation completed!")
+            print(f"Result: {result['result']}")
+            
         except Exception as e:
             print(f"❌ Demo failed: {e}")
     else:
@@ -169,21 +205,23 @@ def main():
     
     while True:
         show_demo_menu()
-        choice = input("Enter your choice (1-5): ").strip()
+        choice = input("Enter your choice (1-6): ").strip()
         
         if choice == '1':
             run_simple_demo()
         elif choice == '2':
             run_advanced_demo()
         elif choice == '3':
-            view_specifications()
+            run_email_demo()
         elif choice == '4':
-            test_configuration()
+            view_specifications()
         elif choice == '5':
+            test_configuration()
+        elif choice == '6':
             print("👋 Thanks for trying YC AutoApply Demo!")
             break
         else:
-            print("❌ Invalid choice. Please enter 1-5.")
+            print("❌ Invalid choice. Please enter 1-6.")
         
         input("\nPress Enter to continue...")
 
