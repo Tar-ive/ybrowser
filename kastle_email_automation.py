@@ -18,7 +18,7 @@ import email.mime.text
 import email.mime.multipart
 from typing import Dict, Any, Optional
 from dotenv import load_dotenv
-import openai
+import anthropic
 
 load_dotenv()
 
@@ -27,10 +27,12 @@ class KastleEmailAutomation:
         # Browser Use setup
         self.browser_use_api_key = os.getenv('BROWSER_USE_API_KEY')
         
-        # OpenAI setup
-        self.openai_api_key = os.getenv('OPENAI_API_KEY')
-        if self.openai_api_key:
-            openai.api_key = self.openai_api_key
+        # Claude API setup
+        self.claude_api_key = os.getenv('ANTHROPIC_API_KEY')
+        if self.claude_api_key:
+            self.claude_client = anthropic.Anthropic(api_key=self.claude_api_key)
+        else:
+            self.claude_client = None
         
         # Email credentials (optional - for automatic sending)
         self.smtp_email = os.getenv('SMTP_EMAIL')  # Your email
@@ -141,19 +143,18 @@ Return the extracted information in a clear summary.
             'extracted_content': 'Using fallback information from job posting analysis'
         }
 
-    def generate_tailored_email_with_openai(self, kastle_info: Dict[str, str]) -> Dict[str, str]:
-        """Generate a tailored email using OpenAI based on extracted job info."""
-        print("✍️ Generating tailored email with OpenAI...")
+    def generate_tailored_email_with_claude(self, kastle_info: Dict[str, str]) -> Dict[str, str]:
+        """Generate a tailored email using Claude Sonnet based on extracted job info."""
+        print("✍️ Generating tailored email with Claude Sonnet...")
         
-        if not self.openai_api_key:
-            print("⚠️ No OpenAI API key found, using template email")
+        if not self.claude_client:
+            print("⚠️ No Claude API key found, using template email")
             return self._get_template_email(kastle_info)
         
         try:
             requirements_text = ', '.join(kastle_info['requirements'])
             
-            email_prompt = f"""
-Write a compelling, professional email application for the Kastle Founder Intern position. 
+            email_prompt = f"""Write a compelling, professional email application for the Kastle Founder Intern position. 
 
 CONTEXT:
 - Company: {kastle_info['company']} (Y Combinator S24)
@@ -182,51 +183,69 @@ EMAIL REQUIREMENTS:
 - Professional but founder-appropriate tone
 - Around 150-200 words maximum
 
-Generate:
-1. Subject line
-2. Email body
+Format your response as:
+Subject: [subject line]
+Body: [email body]
 
-Make it compelling but concise, showing why I'm the "relentlessly resourceful" candidate they need.
-            """
+Make it compelling but concise, showing why I'm the "relentlessly resourceful" candidate they need."""
             
-            response = openai.chat.completions.create(
-                model="gpt-4",
+            response = self.claude_client.messages.create(
+                model="claude-3-5-sonnet-20241022",
+                max_tokens=600,
+                temperature=0.7,
                 messages=[
-                    {"role": "system", "content": "You are an expert at writing compelling, concise job application emails for startups. Focus on impact and brevity."},
-                    {"role": "user", "content": email_prompt}
-                ],
-                max_tokens=500,
-                temperature=0.7
+                    {
+                        "role": "user",
+                        "content": email_prompt
+                    }
+                ]
             )
             
-            email_content = response.choices[0].message.content
+            email_content = response.content[0].text
             
             # Parse the response to extract subject and body
             lines = email_content.strip().split('\n')
             subject = "Founder Intern"  # Default
             body = email_content
             
-            # Try to extract subject if formatted properly
-            for i, line in enumerate(lines):
-                if 'subject' in line.lower() and ':' in line:
-                    subject = line.split(':', 1)[1].strip().strip('"\'')
-                    body = '\n'.join(lines[i+1:]).strip()
-                    break
+            # Try to extract subject and body if formatted properly
+            subject_line = ""
+            body_lines = []
+            body_started = False
             
-            print("✅ Email generated successfully with OpenAI!")
+            for line in lines:
+                line = line.strip()
+                if line.lower().startswith('subject:'):
+                    subject = line.split(':', 1)[1].strip().strip('"\'')
+                elif line.lower().startswith('body:'):
+                    body_started = True
+                    # Include any content after "Body:" on the same line
+                    body_content = line.split(':', 1)[1].strip()
+                    if body_content:
+                        body_lines.append(body_content)
+                elif body_started and line:
+                    body_lines.append(line)
+                elif not body_started and line and 'subject:' not in line.lower():
+                    # If no explicit "Body:" marker, treat non-subject lines as body
+                    body_lines.append(line)
+            
+            if body_lines:
+                body = '\n'.join(body_lines).strip()
+            
+            print("✅ Email generated successfully with Claude Sonnet!")
             return {
                 'subject': subject,
                 'body': body,
                 'recipient_email': kastle_info['founder_email'],
-                'generated_with': 'OpenAI GPT-4'
+                'generated_with': 'Claude 3.5 Sonnet'
             }
             
         except Exception as e:
-            print(f"❌ OpenAI generation failed: {e}")
+            print(f"❌ Claude generation failed: {e}")
             return self._get_template_email(kastle_info)
 
     def _get_template_email(self, kastle_info: Dict[str, str]) -> Dict[str, str]:
-        """Generate template email if OpenAI fails."""
+        """Generate template email if Claude fails."""
         subject = "Founder Intern"
         
         body = f"""Hi Kastle founders,
@@ -326,7 +345,7 @@ Generated with: {email_data['generated_with']}
         
         # Step 2: Generate tailored email
         print("\n2️⃣ GENERATING TAILORED EMAIL") 
-        email_data = self.generate_tailored_email_with_openai(kastle_info)
+        email_data = self.generate_tailored_email_with_claude(kastle_info)
         
         # Step 3: Display generated email
         print("\n📧 GENERATED EMAIL")

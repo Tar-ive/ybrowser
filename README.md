@@ -7,7 +7,7 @@ Automated application system for the Kastle Founder Intern position (YC S24) usi
 - **Automated YC Login**: Securely logs into Y Combinator Work at a Startup portal
 - **Direct Job Targeting**: Goes directly to Kastle Founder Intern position (Job #78885)
 - **Email Automation**: Extracts founder email and generates tailored application emails
-- **AI-Powered Content**: Uses OpenAI to create personalized application messages
+- **AI-Powered Content**: Uses Claude 3.5 Sonnet to create personalized application messages
 - **Multi-Modal Application**: Both web form and email application methods
 - **Cloud-Based**: Uses Browser Use Cloud API for reliable browser automation
 - **Demo-Ready**: Optimized for live demonstrations of the application process
@@ -57,7 +57,7 @@ YC_PW=your_password
 BROWSER_USE_API_KEY=your_api_key
 
 # Optional - for AI email generation
-OPENAI_API_KEY=your_openai_key
+ANTHROPIC_API_KEY=your_claude_key
 
 # Optional - for automatic email sending
 SMTP_EMAIL=your_email@gmail.com
@@ -99,7 +99,7 @@ python yc_14ai_native_browseruse.py
 python kastle_email_automation.py
 ```
 - Extracts Kastle founder email using Browser Use
-- Generates tailored application email with OpenAI
+- Generates tailored application email with Claude 3.5 Sonnet
 - Follows Kastle's preferred application method
 - Options for automatic sending or manual review
 - Professional email formatting and delivery
