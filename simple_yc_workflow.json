@@ -1,7 +1,13 @@
 {
-  "name": "YC Login and Apply - Minimal Workflow",
-  "description": "Simple workflow for YC login with tarive22@gmail.com and company applications",
-  "version": "1.0.0",
+  "name": "Kastle Founder Intern Application - Direct Workflow",
+  "description": "Direct application to Kastle Founder Intern position (YC S24)",
+  "version": "2.0.0",
+  "target_job": {
+    "company": "Kastle",
+    "position": "Founder Intern",
+    "job_id": "78885",
+    "url": "https://www.workatastartup.com/jobs/78885"
+  },
   "credentials": {
     "email": "tarive22@gmail.com",
     "password": "${YC_PASSWORD}"
@@ -38,15 +44,22 @@
       "steps": [
         {
           "action": "navigate",
-          "url": "https://www.workatastartup.com/jobs",
-          "description": "Go to job listings"
+          "url": "https://www.workatastartup.com/jobs/78885",
+          "description": "Go directly to Kastle Founder Intern job"
         },
         {
-          "action": "search_and_apply",
-          "search_terms": ["summer intern", "software engineer", "backend", "frontend"],
-          "apply_to_companies": ["Browser Use", "any relevant startups"],
-          "application_message": "Hi! I'm Saksham, a CS student at Texas State University. I'm passionate about building AI agents and scalable systems. I've worked on reinforcement learning systems for TPU optimization at Google and built healthcare AI systems. I'm excited about the opportunity to contribute to innovative startups in the YC ecosystem. Looking forward to discussing how I can add value to your team!",
-          "description": "Apply to relevant positions"
+          "action": "apply_to_job",
+          "company": "Kastle",
+          "position": "Founder Intern",
+          "application_message": "Hi! I'm Saksham, a CS student at Texas State University. I'm relentlessly resourceful with strong technical skills in Python, AI/ML, and automation systems. I learn fast and move faster - perfect for Kastle's autonomous, fast-paced environment. I've built automation systems and AI tools, and I thrive on challenging tasks. Excited to ship real products while working directly with founders at Kastle!",
+          "key_points": [
+            "Relentlessly resourceful and very technical",
+            "Experience with Python, AI/ML, automation systems",
+            "Proven ability to work autonomously",
+            "Built real products and automation tools",
+            "Ready for intensive, competitive environment"
+          ],
+          "description": "Apply to Kastle Founder Intern position"
         }
       ]
     }

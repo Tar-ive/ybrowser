@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Y Combinator 14.ai Internship Application Automation - Browser Use Native Implementation
+Y Combinator Kastle Founder Intern Application Automation - Browser Use Native Implementation
 
 This implementation leverages Browser Use's native capabilities:
 - Multi-strategy text input with automatic fallbacks
@@ -25,7 +25,7 @@ from dotenv import load_dotenv
 # Load environment variables
 load_dotenv()
 
-class YCNativeApplicationBot:
+class KastleApplicationBot:
     def __init__(self):
         self.api_key = os.getenv('BROWSER_USE_API_KEY')
         if not self.api_key:
@@ -74,20 +74,19 @@ class YCNativeApplicationBot:
         """
         
         task_prompt = """
-Complete the Y Combinator 14.ai internship application process with the following comprehensive approach:
+Complete the Y Combinator Kastle Founder Intern application process with the following comprehensive approach:
 
 ## Phase 1: Authentication & Navigation
 1. Navigate to https://www.workatastartup.com/login
 2. Log in using the provided credentials:
    - Email: {username}
    - Password: {password}
-3. After successful login, navigate directly to: https://www.workatastartup.com/jobs?q=14.ai
+3. After successful login, navigate directly to: https://www.workatastartup.com/jobs/78885
 
-## Phase 2: Job Search & Selection
-1. Search for "14.ai" in the job search if not already filtered
-2. Look for internship positions at 14.ai company
-3. Click on the most relevant 14.ai internship position (likely "Intern" or "Engineering Intern")
-4. Review the job details to confirm it's the correct position
+## Phase 2: Job Access & Review
+1. Go directly to the Kastle Founder Intern job posting (Job ID: 78885)
+2. Review the job details to confirm it's the Kastle position
+3. Note the key requirements: "relentlessly resourceful", "learns fast, moves faster", "very technical"
 
 ## Phase 3: Application Process (Critical - Modal Handling)
 1. Click the "Apply" button to open the application modal
@@ -98,11 +97,11 @@ Complete the Y Combinator 14.ai internship application process with the followin
    - Extended timeout is configured (45 seconds) to allow for processing
 
 3. Fill out the application form with professional responses:
-   - **Cover letter/Why interested**: "I am passionate about AI and software development, with strong technical skills in Python, machine learning, and web development. I'm eager to contribute to 14.ai's innovative AI solutions while learning from your experienced team. This internship aligns perfectly with my career goals in AI engineering."
+   - **Cover letter/Why interested**: "I'm relentlessly resourceful with strong technical skills in Python, AI/ML, and automation systems. I learn fast and move faster - perfect for Kastle's autonomous, fast-paced environment. I thrive on challenging tasks and want to ship real products while working directly with founders."
    
-   - **Relevant experience**: "Software development experience with Python, JavaScript, and machine learning frameworks. Built various automation tools and web applications. Strong problem-solving skills and experience with version control (Git). Currently expanding knowledge in AI/ML technologies."
+   - **Relevant experience**: "Built automation systems, AI tools, and web applications using Python and ML frameworks. Strong problem-solving abilities with experience in rapid prototyping. I operate autonomously and handle multiple functions - engineering, operations, and technical problem-solving."
    
-   - **Why this company**: "14.ai's focus on practical AI applications and innovative technology stack is exactly what I want to learn from. The company's approach to solving real-world problems with AI aligns with my interests and career aspirations."
+   - **Why this company**: "Kastle's founder-direct working style and focus on transformative AI voice technology aligns perfectly with my goal of building cutting-edge products. The intensive, competitive environment matches my drive to tackle the most challenging technical problems."
 
 ## Phase 4: Form Completion & Submission
 1. Complete all required fields in the application form
@@ -119,8 +118,8 @@ Complete the Y Combinator 14.ai internship application process with the followin
 
 ## Success Criteria
 - Successfully log in to Work at a Startup
-- Find and access the 14.ai internship posting
-- Complete the entire application form
+- Access the Kastle Founder Intern posting (Job ID: 78885)
+- Complete the entire application form with relevant responses
 - Successfully submit the application
 - Receive confirmation of submission
 
@@ -131,7 +130,7 @@ Please execute this task methodically, allowing Browser Use's native error recov
     
     def create_task(self, instructions: str) -> str:
         """Create a new browser automation task."""
-        print(f'📝 Creating task: Y Combinator 14.ai internship application')
+        print(f'📝 Creating task: Y Combinator Kastle Founder Intern application')
         
         payload = {
             'task': instructions,
@@ -183,7 +182,7 @@ Please execute this task methodically, allowing Browser Use's native error recov
             
             # Check if finished
             if status == 'finished':
-                print(f'\r✅ Task completed successfully! ({current_steps} steps in {elapsed:.1f}s)' + ' ' * 20)
+                print(f'\r✅ Kastle application completed! ({current_steps} steps in {elapsed:.1f}s)' + ' ' * 20)
                 return details
             elif status in ['failed', 'stopped']:
                 print(f'\r❌ Task {status} after {current_steps} steps' + ' ' * 30)
@@ -192,13 +191,13 @@ Please execute this task methodically, allowing Browser Use's native error recov
             time.sleep(poll_interval)
     
     def run_application(self):
-        """Execute the Y Combinator internship application using Browser Use Cloud."""
-        print("🚀 Starting Y Combinator 14.ai internship application with Browser Use native approach...")
+        """Execute the Y Combinator Kastle Founder Intern application using Browser Use Cloud."""
+        print("🚀 Starting Y Combinator Kastle Founder Intern application with Browser Use native approach...")
         print("📊 Configuration:")
         print(f"   - Extended timeouts: TypeTextEvent=45s, ClickEvent=30s, NavigateToUrl=45s")
         print(f"   - Multi-strategy text input: Enabled (automatic fallbacks)")
         print(f"   - Watchdog error recovery: Active")
-        print(f"   - Model: Claude-3.5-Sonnet (optimized for complex tasks)")
+        print(f"   - Model: GPT-4o-mini (optimized for complex tasks)")
         print()
         
         try:
@@ -232,7 +231,7 @@ Please execute this task methodically, allowing Browser Use's native error recov
 def main():
     """Main execution function."""
     try:
-        bot = YCNativeApplicationBot()
+        bot = KastleApplicationBot()
         result = bot.run_application()
         
         # Display results
@@ -254,7 +253,7 @@ def main():
         elif result.get('share_url'):
             print(f'🌐 Share URL: {result["share_url"]}')
         
-        print(f"\n🎉 Y Combinator 14.ai internship application completed!")
+        print(f"\n🎉 Y Combinator Kastle Founder Intern application completed!")
         
     except requests.exceptions.RequestException as e:
         print(f'❌ API Error: {e}')

@@ -35,22 +35,21 @@ def simple_yc_application():
     
     # Ultra-simple prompt - minimal tokens
     simple_prompt = f"""
-Login to YC job board and apply to software engineering internships.
+Login to YC job board and apply to the Kastle Founder Intern position.
 
 1. Go to https://account.ycombinator.com/
 2. Login: {YC_EMAIL} / {YC_PASSWORD}
-3. Go to https://www.workatastartup.com/jobs
-4. Find software engineering internships
-5. Apply to Browser Use and similar YC startups
+3. Go directly to: https://www.workatastartup.com/jobs/78885
+4. Apply to the Kastle Founder Intern position
 
-Application message: "Hi! I'm Saksham, a CS student at Texas State. I build AI systems and work on ML optimization. Excited to contribute to YC startups!"
+Application message: "Hi! I'm Saksham, a CS student at Texas State University. I'm relentlessly resourceful with strong technical skills in Python and AI/ML. I learn fast and move faster - perfect for your autonomous, fast-paced environment. I've built automation systems and AI tools, and I'm excited to ship real products while working directly with founders at Kastle!"
 
-Be efficient - just login and apply to relevant positions.
+Be efficient - go directly to the job and apply.
     """
     
-    print(f"🚀 Simple YC Application")
+    print(f"🚀 Kastle Founder Intern Application")
     print(f"📧 Email: {YC_EMAIL}")
-    print(f"🎯 Goal: Login and apply to internships")
+    print(f"🎯 Goal: Apply to Kastle Founder Intern position")
     print()
     
     try:
@@ -58,8 +57,8 @@ Be efficient - just login and apply to relevant positions.
         task = client.tasks.create_task(
             task=simple_prompt,
             llm="claude-sonnet-4-20250514", 
-            start_url="https://account.ycombinator.com/",
-            max_steps=20,  # Keep it short
+            start_url="https://www.workatastartup.com/jobs/78885",  # Go directly to job
+            max_steps=15,  # Keep it short - direct application
             thinking=False,  # Save tokens
             vision=True,
             highlight_elements=False  # Save tokens
@@ -89,19 +88,20 @@ Be efficient - just login and apply to relevant positions.
         return False
 
 if __name__ == "__main__":
-    print("🎯 Simple YC Application Tool")
+    print("🎯 Kastle Founder Intern Application Tool")
     print("=" * 40)
     print(f"Email: {YC_EMAIL} (fixed)")
-    print("Workflow: Login → Search → Apply")
+    print("Target: Kastle Founder Intern (YC S24)")
+    print("Workflow: Login → Apply Directly")
     print()
     
-    confirm = input("Start simple application? (y/N): ").strip().lower()
+    confirm = input("Start Kastle application? (y/N): ").strip().lower()
     
     if confirm in ['y', 'yes']:
         success = simple_yc_application()
         
         if success:
-            print("\n🎉 Applications completed successfully!")
+            print("\n🎉 Kastle application completed successfully!")
         else:
             print("\n❌ Application failed - check logs")
     else:

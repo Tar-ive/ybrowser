@@ -54,8 +54,8 @@ def show_demo_menu():
     print("="*60)
     print()
     print("Choose your demo:")
-    print("1. 🎯 Simple Demo - Quick YC application (minimal tokens)")
-    print("2. 🔧 Advanced Demo - Full Browser Use features with error recovery")
+    print("1. 🎯 Simple Demo - Direct Kastle application (minimal tokens)")
+    print("2. 🔧 Advanced Demo - Kastle application with full error recovery")
     print("3. 📋 View Specifications - Technical implementation details")
     print("4. ⚙️  Test Configuration - Verify API connectivity")
     print("5. 🚪 Exit")
@@ -67,12 +67,12 @@ def run_simple_demo():
     print("=" * 40)
     print("This demo will:")
     print("• Login to Y Combinator Work at a Startup")
-    print("• Search for relevant internships")
-    print("• Apply to Browser Use and similar positions")
+    print("• Go directly to Kastle Founder Intern position (Job #78885)")
+    print("• Apply with tailored message highlighting technical skills")
     print("• Use minimal tokens for efficiency")
     print()
     
-    confirm = input("Continue with simple demo? (y/N): ").strip().lower()
+    confirm = input("Continue with Kastle application demo? (y/N): ").strip().lower()
     if confirm in ['y', 'yes']:
         try:
             from simple_yc_automation import simple_yc_application
@@ -87,6 +87,7 @@ def run_advanced_demo():
     print("\n🔧 Starting Advanced Demo...")
     print("=" * 40)
     print("This demo showcases:")
+    print("• Direct application to Kastle Founder Intern (YC S24)")
     print("• Multi-strategy text input with automatic fallbacks")
     print("• Enhanced error recovery mechanisms") 
     print("• Extended timeout configurations")
@@ -94,7 +95,7 @@ def run_advanced_demo():
     print("• Modal interaction reliability")
     print()
     
-    confirm = input("Continue with advanced demo? (y/N): ").strip().lower()
+    confirm = input("Continue with advanced Kastle demo? (y/N): ").strip().lower()
     if confirm in ['y', 'yes']:
         try:
             from yc_14ai_native_browseruse import main

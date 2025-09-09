@@ -1,14 +1,14 @@
-# Y Combinator AutoApply Demo
+# Y Combinator Kastle AutoApply Demo
 
-Automated application system for Y Combinator internships using Browser Use Cloud API.
+Automated application system for the Kastle Founder Intern position (YC S24) using Browser Use Cloud API.
 
 ## 🚀 Features
 
 - **Automated YC Login**: Securely logs into Y Combinator Work at a Startup portal
-- **Smart Job Discovery**: Searches and identifies relevant internship opportunities
-- **Intelligent Application**: Submits personalized applications with fallback strategies
+- **Direct Job Targeting**: Goes directly to Kastle Founder Intern position (Job #78885)
+- **Intelligent Application**: Submits tailored applications highlighting "relentlessly resourceful" traits
 - **Cloud-Based**: Uses Browser Use Cloud API for reliable browser automation
-- **Demo-Ready**: Optimized for demonstrations and testing
+- **Demo-Ready**: Optimized for live demonstrations of the application process
 
 ## 📋 Prerequisites
 
@@ -31,12 +31,12 @@ Automated application system for Y Combinator internships using Browser Use Clou
    # Edit .env with your credentials
    ```
 
-3. **Run Simple Demo**:
+3. **Run Simple Demo** (Direct Kastle application):
    ```bash
    python simple_yc_automation.py
    ```
 
-4. **Run Advanced Demo** (with enhanced error handling):
+4. **Run Advanced Demo** (Kastle application with enhanced error handling):
    ```bash
    python yc_14ai_native_browseruse.py
    ```
@@ -52,9 +52,9 @@ BROWSER_USE_API_KEY=your_api_key
 
 ## 📁 Files
 
-- `simple_yc_automation.py` - Basic automation script (minimal token usage)
-- `yc_14ai_native_browseruse.py` - Advanced script with error recovery
-- `simple_yc_workflow.json` - Workflow configuration
+- `simple_yc_automation.py` - Basic Kastle application script (minimal token usage)
+- `yc_14ai_native_browseruse.py` - Advanced Kastle application with error recovery
+- `simple_yc_workflow.json` - Kastle application workflow configuration
 - `optimized_yc_application_spec.md` - Technical specifications
 - `.env.example` - Environment template
 
@@ -64,7 +64,8 @@ BROWSER_USE_API_KEY=your_api_key
 ```bash
 python simple_yc_automation.py
 ```
-- Quick login and application to Browser Use internships
+- Direct application to Kastle Founder Intern position
+- Tailored message highlighting resourcefulness and technical skills
 - Minimal token usage
 - Basic error handling
 
@@ -72,6 +73,7 @@ python simple_yc_automation.py
 ```bash
 python yc_14ai_native_browseruse.py
 ```
+- Complete Kastle application with enhanced reliability
 - Multi-strategy text input with automatic fallbacks
 - Enhanced error recovery mechanisms
 - Extended timeout configurations
