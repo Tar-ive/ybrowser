@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Y Combinator Kastle Founder Intern Application Automation - Browser Use Native Implementation
+Y Combinator Job Application Automation - Browser Use Native Implementation
 
 This implementation leverages Browser Use's native capabilities:
 - Multi-strategy text input with automatic fallbacks
@@ -21,11 +21,12 @@ from typing import Any
 import requests
 from requests.exceptions import RequestException
 from dotenv import load_dotenv
+from yc_job_extractor import get_job_info
 
 # Load environment variables
 load_dotenv()
 
-class KastleApplicationBot:
+class YCJobApplicationBot:
     def __init__(self):
         self.api_key = os.getenv('BROWSER_USE_API_KEY')
         if not self.api_key:
@@ -66,15 +67,18 @@ class KastleApplicationBot:
         
         raise RuntimeError('Unexpected error in retry logic')
     
-    def create_application_task(self):
+    def create_application_task(self, job_url: str = "https://www.workatastartup.com/jobs/78885"):
         """
         Create a comprehensive task that leverages Browser Use's native capabilities.
         The task structure is optimized for Browser Use's built-in error recovery and
         multi-strategy text input handling.
         """
         
-        task_prompt = """
-🎯 MISSION: Apply to Kastle Founder Intern with ENHANCED MODAL TEXT INPUT RELIABILITY
+        # Get job information dynamically
+        job_info = get_job_info(job_url)
+        
+        task_prompt = f"""
+🎯 MISSION: Apply to Y Combinator job with ENHANCED MODAL TEXT INPUT RELIABILITY
 
 This task uses the PROVEN successful navigation pattern from 14.ai applications with advanced modal handling strategies.
 
@@ -82,15 +86,15 @@ This task uses the PROVEN successful navigation pattern from 14.ai applications 
 1. Navigate to https://www.workatastartup.com/jobs
 2. Click "Log In" button (if login required)
 3. Enter credentials:
-   - Username: {username}
-   - Password: {password}
+   - Username: {self.username}
+   - Password: {self.password}
 4. Submit login form and wait for successful authentication
 5. Verify you're on the jobs dashboard
 
 **PHASE 2: JOB DISCOVERY** ✅ (Direct access pattern)
-6. Navigate directly to: https://www.workatastartup.com/jobs/78885
-7. Verify you're on the Kastle Founder Intern job details page
-8. Review job details (Kastle - YC S24, Founder Intern, $8K-8.75K/month)
+6. Navigate directly to: {job_url}
+7. Verify you're on the correct job details page (Job ID: {job_info['job_id']})
+8. Review job details carefully (company name, position, requirements)
 9. Click "Apply" button to open the application modal
 
 **PHASE 3: 🚨 CRITICAL MODAL TEXT INPUT** (Enhanced strategies from successful 14.ai approach)
@@ -124,15 +128,7 @@ When the application modal opens, you MUST use these ENHANCED TEXT INPUT STRATEG
 - Wait for paste operation to complete
 - Verify text appears in textarea
 
-"Hi Kastle team,
-
-I'm Saksham, a CS student at Texas State University, and I'm genuinely excited about the Founder Intern opportunity at Kastle. I'm relentlessly resourceful with strong technical skills in Python, AI/ML, and automation systems. I learn fast and move faster - perfect for Kastle's autonomous, fast-paced environment.
-
-I've built automation systems, AI tools, and web applications using Python and ML frameworks. I thrive on challenging tasks, operate autonomously across multiple functions, and have experience with rapid prototyping and technical problem-solving.
-
-Kastle's founder-direct working style and focus on transformative AI voice technology aligns perfectly with my goal of building cutting-edge products. The intensive, competitive environment matches my drive to tackle the most challenging technical problems and ship real products.
-
-I'm ready to contribute immediately and excited about the transformative experience of working directly with founders at a YC startup."
+{job_info['application_message']}
 
 **STRATEGY 3: SUBMISSION WITH VERIFICATION**
 - After successful text input, verify the complete message appears in textarea
@@ -241,7 +237,7 @@ This enhanced approach specifically addresses navigation failures and modal text
             
             time.sleep(poll_interval)
     
-    def run_application(self):
+    def run_application(self, job_url: str = "https://www.workatastartup.com/jobs/78885"):
         """Execute the Y Combinator Kastle Founder Intern application using Browser Use Cloud."""
         print("🚀 Starting Y Combinator Kastle Founder Intern application with Browser Use native approach...")
         print("📊 Configuration:")
@@ -253,7 +249,7 @@ This enhanced approach specifically addresses navigation failures and modal text
         
         try:
             # Create the task
-            task_prompt = self.create_application_task()
+            task_prompt = self.create_application_task(job_url)
             
             print("📝 Creating task on Browser Use Cloud...")
             task_id = self.create_task(task_prompt)
@@ -282,8 +278,10 @@ This enhanced approach specifically addresses navigation failures and modal text
 def main():
     """Main execution function."""
     try:
-        bot = KastleApplicationBot()
-        result = bot.run_application()
+        bot = YCJobApplicationBot()
+        import sys
+        job_url = sys.argv[1] if len(sys.argv) > 1 else "https://www.workatastartup.com/jobs/78885"
+        result = bot.run_application(job_url)
         
         # Display results
         print('\n📊 Results:')
@@ -304,7 +302,7 @@ def main():
         elif result.get('share_url'):
             print(f'🌐 Share URL: {result["share_url"]}')
         
-        print(f"\n🎉 Y Combinator Kastle Founder Intern application completed!")
+        print(f"\n🎉 Y Combinator job application completed!")
         
     except requests.exceptions.RequestException as e:
         print(f'❌ API Error: {e}')

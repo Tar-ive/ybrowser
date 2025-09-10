@@ -6,6 +6,7 @@ Just login with tarive22@gmail.com and apply to companies
 
 import os
 from dotenv import load_dotenv
+from yc_job_extractor import get_job_info
 
 load_dotenv()
 
@@ -28,36 +29,29 @@ except ImportError:
     print("❌ Run: source yc_env/bin/activate")
     exit(1)
 
-def simple_yc_application():
+def simple_yc_application(job_url: str = "https://www.workatastartup.com/jobs/78885"):
     """Simple YC login and application - minimal workflow"""
     
     client = BrowserUse(api_key=BROWSERUSE_API_KEY)
     
-    # Ultra-simple prompt - minimal tokens
+    # Get job information dynamically
+    job_info = get_job_info(job_url)
+    
+    # Dynamic prompt based on job URL
     simple_prompt = f"""
-Apply to the Kastle Founder Intern position using the successful YC navigation pattern.
+{job_info['automation_prompt']}
 
-PHASE 1: NAVIGATION & LOGIN
-1. Go to https://www.workatastartup.com/jobs
-2. Click "Log In" button (if not already logged in)
-3. Enter credentials: {YC_EMAIL} / {YC_PASSWORD}
-4. Submit login and wait for jobs dashboard
-
-PHASE 2: JOB ACCESS
-5. Navigate directly to: https://www.workatastartup.com/jobs/78885
-6. Review Kastle Founder Intern job details
-7. Click "Apply" to open application modal
-
-PHASE 3: APPLICATION
-8. Fill application with: "Hi! I'm Saksham, a CS student at Texas State University. I'm relentlessly resourceful with strong technical skills in Python and AI/ML. I learn fast and move faster - perfect for your autonomous, fast-paced environment. I've built automation systems and AI tools, and I'm excited to ship real products while working directly with founders at Kastle!"
-9. Submit application
+CREDENTIALS:
+- Email: {YC_EMAIL}
+- Password: {YC_PASSWORD}
 
 Use the proven navigation flow - be patient with modal text input.
     """
     
-    print(f"🚀 Kastle Founder Intern Application")
+    print(f"🚀 Y Combinator Job Application")
     print(f"📧 Email: {YC_EMAIL}")
-    print(f"🎯 Goal: Apply to Kastle Founder Intern position")
+    print(f"🎯 Job URL: {job_url}")
+    print(f"🆔 Job ID: {job_info['job_id']}")
     print()
     
     try:
@@ -96,20 +90,27 @@ Use the proven navigation flow - be patient with modal text input.
         return False
 
 if __name__ == "__main__":
-    print("🎯 Kastle Founder Intern Application Tool")
+    import sys
+    
+    # Get job URL from command line or use default
+    job_url = sys.argv[1] if len(sys.argv) > 1 else "https://www.workatastartup.com/jobs/78885"
+    job_info = get_job_info(job_url)
+    
+    print("🎯 Y Combinator Job Application Tool")
     print("=" * 40)
     print(f"Email: {YC_EMAIL} (fixed)")
-    print("Target: Kastle Founder Intern (YC S24)")
+    print(f"Job URL: {job_url}")
+    print(f"Job ID: {job_info['job_id']}")
     print("Workflow: Login → Apply Directly")
     print()
     
-    confirm = input("Start Kastle application? (y/N): ").strip().lower()
+    confirm = input("Start application? (y/N): ").strip().lower()
     
     if confirm in ['y', 'yes']:
-        success = simple_yc_application()
+        success = simple_yc_application(job_url)
         
         if success:
-            print("\n🎉 Kastle application completed successfully!")
+            print("\n🎉 Job application completed successfully!")
         else:
             print("\n❌ Application failed - check logs")
     else:

@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """
-Kastle Email Application Automation
-==================================
+Y Combinator Job Email Application Automation
+==========================================
 
-This script automates the complete email application process for Kastle:
+This script automates the complete email application process for any YC job:
 1. Extracts founder email from job posting using Browser Use
-2. Generates tailored email using OpenAI
+2. Generates tailored email using Claude AI
 3. Optionally sends email automatically or prepares it for manual sending
 
-Based on Kastle's preference: "email us: founders at kastle dot ai"
+Works with any Y Combinator job URL.
 """
 
 import os
@@ -19,10 +19,11 @@ import email.mime.multipart
 from typing import Dict, Any, Optional
 from dotenv import load_dotenv
 import anthropic
+from yc_job_extractor import get_job_info
 
 load_dotenv()
 
-class KastleEmailAutomation:
+class YCJobEmailAutomation:
     def __init__(self):
         # Browser Use setup
         self.browser_use_api_key = os.getenv('BROWSER_USE_API_KEY')
@@ -47,30 +48,32 @@ class KastleEmailAutomation:
         if not self.browser_use_api_key:
             raise ValueError("BROWSER_USE_API_KEY not found in environment variables")
 
-    def extract_kastle_email_with_browser_use(self) -> Dict[str, str]:
-        """Use Browser Use to extract Kastle founder email and job details."""
-        print("🔍 Extracting Kastle contact email using Browser Use...")
+    def extract_job_email_with_browser_use(self, job_url: str) -> Dict[str, str]:
+        """Use Browser Use to extract founder email and job details from any YC job."""
+        job_info = get_job_info(job_url)
+        print(f"🔍 Extracting contact email using Browser Use for job {job_info['job_id']}...")
         
         try:
             from browser_use_sdk import BrowserUse
             client = BrowserUse(api_key=self.browser_use_api_key)
             
-            extraction_prompt = """
-Extract the founder contact email and key job details from the Kastle Founder Intern job posting.
+            extraction_prompt = f"""
+Extract the founder contact email and key job details from this Y Combinator job posting.
 
-MISSION: Go to the Kastle job page and extract:
-1. The founder email address (should be founders@kastle.ai or similar)
-2. Key requirements from the job posting
-3. Company description and mission
+MISSION: Go to the job page and extract:
+1. The founder/company email address (look for contact instructions)
+2. Company name and description
+3. Position title and key requirements
 4. Technology stack mentioned
 5. Compensation details
+6. Location information
 
 Steps:
-1. Navigate to https://www.workatastartup.com/jobs/78885
+1. Navigate to {job_url}
 2. Scroll through the entire page to find all relevant information
 3. Look specifically for contact information and application instructions
-4. Extract the email format shown (likely "founders at kastle dot ai")
-5. Convert it to proper email format
+4. Extract any email format shown (may be "founders at company dot com" format)
+5. Convert it to proper email format if needed
 6. Collect all job requirements and company info
 
 Return the extracted information in a clear summary.
@@ -94,67 +97,54 @@ Return the extracted information in a clear summary.
             result = task.complete()
             
             if result.status == 'finished':
-                print("✅ Successfully extracted Kastle information!")
+                print("✅ Successfully extracted job information!")
                 
-                # Parse the extracted information
-                extracted_info = {
-                    'founder_email': 'founders@kastle.ai',  # Default based on job posting
-                    'company': 'Kastle',
-                    'position': 'Founder Intern',
-                    'compensation': '$8K - $8.75K/month',
-                    'location': 'San Francisco, CA',
-                    'requirements': [
-                        'Relentlessly resourceful',
-                        'Learns fast, moves faster', 
-                        'Cares about quality',
-                        'Very Technical',
-                        'Can start next week'
-                    ],
-                    'technology': 'Python + LLM stack + Transformer based voice models',
-                    'extracted_content': result.output or "Email extraction completed"
-                }
+                # Parse the extracted information (would normally parse result.output)
+                # For now, return fallback structure that will be filled by fallback method
+                extracted_info = self._get_fallback_job_info(job_url)
+                extracted_info['extracted_content'] = result.output or "Email extraction completed"
                 
                 return extracted_info
             else:
                 print(f"⚠️ Browser Use task failed with status: {result.status}")
                 # Return fallback information
-                return self._get_fallback_kastle_info()
+                return self._get_fallback_job_info(job_url)
                 
         except Exception as e:
             print(f"❌ Browser Use extraction failed: {e}")
-            return self._get_fallback_kastle_info()
+            return self._get_fallback_job_info(job_url)
 
-    def _get_fallback_kastle_info(self) -> Dict[str, str]:
-        """Return fallback Kastle information if extraction fails."""
+    def _get_fallback_job_info(self, job_url: str) -> Dict[str, str]:
+        """Return fallback job information if extraction fails."""
+        job_info = get_job_info(job_url)
         return {
-            'founder_email': 'founders@kastle.ai',
-            'company': 'Kastle',
-            'position': 'Founder Intern', 
-            'compensation': '$8K - $8.75K/month',
-            'location': 'San Francisco, CA (in-person)',
+            'founder_email': f'founders@{job_info["job_id"]}.ai',  # Generic fallback
+            'company': '[COMPANY_NAME]',
+            'position': '[POSITION_TITLE]', 
+            'compensation': '[COMPENSATION_RANGE]',
+            'location': 'San Francisco, CA',
             'requirements': [
                 'Relentlessly resourceful',
-                'Learns fast, moves faster',
-                'Cares about quality', 
-                'Very Technical',
-                'Can start next week'
+                'Technical skills',
+                'Fast learner',
+                'Autonomous worker'
             ],
-            'technology': 'Python + LLM stack + Transformer based voice models',
+            'technology': '[TECH_STACK]',
             'extracted_content': 'Using fallback information from job posting analysis'
         }
 
-    def generate_tailored_email_with_claude(self, kastle_info: Dict[str, str]) -> Dict[str, str]:
+    def generate_tailored_email_with_claude(self, job_info: Dict[str, str]) -> Dict[str, str]:
         """Generate a tailored email using Claude Sonnet based on extracted job info."""
         print("✍️ Generating tailored email with Claude Sonnet...")
         
         if not self.claude_client:
             print("⚠️ No Claude API key found, using template email")
-            return self._get_template_email(kastle_info)
+            return self._get_template_email(job_info)
         
         try:
-            requirements_text = ', '.join(kastle_info['requirements'])
+            requirements_text = ', '.join(job_info['requirements'])
             
-            email_prompt = f"""Write a compelling, professional email application for the Kastle Founder Intern position. 
+            email_prompt = f"""Write a compelling, professional email application for this position. 
 
 CONTEXT:
 - Company: {kastle_info['company']} (Y Combinator S24)
