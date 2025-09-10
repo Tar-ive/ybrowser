@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YBrowser - Orchestrated YC Application Workflow</title>
+    <style>
+        :root {
+            --yc-orange: #ff6600;
+            --yc-dark: #333333;
+            --yc-light: #f6f6f6;
+            --yc-gray: #999999;
+            --success-green: #28a745;
+            --warning-yellow: #ffc107;
+            --error-red: #dc3545;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--yc-light);
+            color: var(--yc-dark);
+            line-height: 1.6;
+        }
+
+        .header {
+            background: white;
+            border-bottom: 2px solid var(--yc-orange);
+            padding: 1rem 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .header h1 {
+            color: var(--yc-orange);
+            font-weight: 700;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            color: var(--yc-gray);
+            font-size: 1.1rem;
+        }
+
+        .main-content {
+            padding: 2rem 0;
+        }
+
+        .workflow-section {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .section-title {
+            color: var(--yc-dark);
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .section-title .emoji {
+            margin-right: 0.5rem;
+            font-size: 1.8rem;
+        }
+
+        .workflow-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .workflow-step {
+            background: var(--yc-light);
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+            position: relative;
+        }
+
+        .workflow-step.active {
+            background: var(--yc-orange);
+            color: white;
+        }
+
+        .workflow-step.completed {
+            background: var(--success-green);
+            color: white;
+        }
+
+        .workflow-step.failed {
+            background: var(--error-red);
+            color: white;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--yc-dark);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e1e1e1;
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--yc-orange);
+        }
+
+        .form-input[readonly] {
+            background-color: #f8f9fa;
+            color: #6c757d;
+            border-color: #28a745;
+        }
+
+        .form-textarea {
+            min-height: 150px;
+            resize: vertical;
+            font-family: inherit;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 2rem;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+            transition: all 0.3s;
+            margin-right: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .btn-primary {
+            background: var(--yc-orange);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #e55a00;
+        }
+
+        .btn-success {
+            background: var(--success-green);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #218838;
+        }
+
+        .btn-danger {
+            background: var(--error-red);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #c82333;
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .status-indicator {
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+
+        .status-running {
+            background: var(--warning-yellow);
+            color: var(--yc-dark);
+        }
+
+        .status-completed {
+            background: var(--success-green);
+            color: white;
+        }
+
+        .status-failed {
+            background: var(--error-red);
+            color: white;
+        }
+
+        .status-awaiting {
+            background: var(--yc-orange);
+            color: white;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .review-content {
+            background: var(--yc-light);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+
+        .review-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .review-section h4 {
+            color: var(--yc-orange);
+            margin-bottom: 0.5rem;
+        }
+
+        .confidence-score {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--success-green);
+        }
+
+        .loading-spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--yc-light);
+            border-radius: 50%;
+            border-top-color: var(--yc-orange);
+            animation: spin 1s ease-in-out infinite;
+            margin-right: 0.5rem;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .log-output {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 6px;
+            padding: 1rem;
+            font-family: 'Monaco', 'Menlo', monospace;
+            font-size: 0.9rem;
+            max-height: 300px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+        }
+
+        /* Editing interface styles */
+        .edit-section {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 6px;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+
+        .edit-textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 14px;
+            line-height: 1.5;
+            resize: vertical;
+            transition: border-color 0.3s;
+        }
+
+        .edit-textarea:focus {
+            outline: none;
+            border-color: var(--yc-orange);
+            box-shadow: 0 0 0 3px rgba(255, 102, 0, 0.1);
+        }
+
+        .character-count {
+            margin-top: 0.5rem;
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        .edit-instructions {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 6px;
+            margin-bottom: 1rem;
+            border-left: 4px solid var(--yc-orange);
+        }
+
+        .edit-instructions h5 {
+            margin: 0 0 0.5rem 0;
+            color: var(--yc-orange);
+        }
+
+        .edit-instructions p {
+            margin: 0;
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        .save-status {
+            font-size: 0.9em;
+            margin-left: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="container">
+            <h1>🎭 YBrowser</h1>
+            <p class="subtitle">Orchestrated Y Combinator Job Application Workflow</p>
+        </div>
+    </div>
+
+    <div class="container main-content">
+        <!-- Workflow Setup Section -->
+        <div class="workflow-section" id="setup-section">
+            <h2 class="section-title">
+                <span class="emoji">🚀</span>
+                Start New Application Workflow
+            </h2>
+            
+            <div class="workflow-steps">
+                <div class="workflow-step" id="step-scraping">
+                    <strong>1. Scrape Job</strong>
+                    <p>Extract details from YC posting</p>
+                </div>
+                <div class="workflow-step" id="step-tailoring">
+                    <strong>2. AI Tailoring</strong>
+                    <p>Personalize application materials</p>
+                </div>
+                <div class="workflow-step" id="step-review">
+                    <strong>3. Human Review</strong>
+                    <p>Review and approve content</p>
+                </div>
+                <div class="workflow-step" id="step-submission">
+                    <strong>4. Submit Application</strong>
+                    <p>Apply to YC job posting</p>
+                </div>
+            </div>
+
+            <form id="workflow-form">
+                <div class="form-group">
+                    <label class="form-label" for="job-url">YC Job URL *</label>
+                    <input type="url" id="job-url" class="form-input" 
+                           placeholder="https://www.workatastartup.com/jobs/..." required>
+                    <small style="color: var(--yc-gray);">Must start with https://www.workatastartup.com/jobs/</small>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="user-resume">Your Resume/Background *</label>
+                    <textarea id="user-resume" class="form-input form-textarea" 
+                              placeholder="Paste your resume content or background information here..." required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="yc-email">YC Account Email * <span style="color: var(--success-green); font-size: 0.9em;">(Auto-populated)</span></label>
+                    <input type="email" id="yc-email" class="form-input" 
+                           value="sakshamadh27@gmail.com" required readonly>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="yc-password">YC Account Password * <span style="color: var(--success-green); font-size: 0.9em;">(Auto-populated)</span></label>
+                    <input type="password" id="yc-password" class="form-input" 
+                           value="Sakshamadh26@#" required readonly autocomplete="new-password">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="browser-use-api-key">Browser Use API Key * <span style="color: var(--success-green); font-size: 0.9em;">(Auto-populated)</span></label>
+                    <input type="password" id="browser-use-api-key" class="form-input" 
+                           value="your_browser_use_api_key_here" required readonly autocomplete="new-password">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="anthropic-api-key">Claude API Key * <span style="color: var(--success-green); font-size: 0.9em;">(Auto-populated)</span></label>
+                    <input type="password" id="anthropic-api-key" class="form-input" 
+                           value="your_anthropic_api_key_here" required readonly autocomplete="new-password">
+                    <small style="color: var(--yc-gray);">Required for AI-powered application tailoring</small>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    🎯 Start Orchestrated Workflow
+                </button>
+            </form>
+        </div>
+
+        <!-- Workflow Status Section -->
+        <div class="workflow-section hidden" id="status-section">
+            <h2 class="section-title">
+                <span class="emoji">📊</span>
+                Workflow Status
+            </h2>
+            
+            <div id="status-display">
+                <div class="status-indicator status-running" id="current-status">
+                    <span class="loading-spinner"></span>
+                    Initializing workflow...
+                </div>
+                
+                <div id="workflow-details"></div>
+                <div id="error-display" class="hidden"></div>
+            </div>
+        </div>
+
+        <!-- Review Section -->
+        <div class="workflow-section hidden" id="review-section">
+            <h2 class="section-title">
+                <span class="emoji">👁️</span>
+                Review & Approve Application
+            </h2>
+            
+            <div id="review-content"></div>
+            
+            <div id="review-actions" class="hidden">
+                <button class="btn btn-success" onclick="approveApplication()">
+                    ✅ Approve & Submit
+                </button>
+                <button class="btn btn-danger" onclick="rejectApplication()">
+                    ❌ Reject & Revise
+                </button>
+            </div>
+        </div>
+
+        <!-- Final Results Section -->
+        <div class="workflow-section hidden" id="results-section">
+            <h2 class="section-title">
+                <span class="emoji">🎉</span>
+                Final Results
+            </h2>
+            
+            <div id="results-content"></div>
+        </div>
+    </div>
+
+    <script>
+        let currentWorkflowId = null;
+        let statusCheckInterval = null;
+
+        document.getElementById('workflow-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const formData = {
+                job_url: document.getElementById('job-url').value,
+                user_resume: document.getElementById('user-resume').value
+                // Credentials are auto-populated from .env file on the server side
+            };
+            
+            try {
+                const response = await fetch('/start_orchestrated_workflow', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(formData)
+                });
+                
+                const result = await response.json();
+                
+                if (response.ok) {
+                    currentWorkflowId = result.workflow_id;
+                    document.getElementById('setup-section').classList.add('hidden');
+                    document.getElementById('status-section').classList.remove('hidden');
+                    startStatusMonitoring();
+                } else {
+                    alert('Error: ' + result.error);
+                }
+            } catch (error) {
+                alert('Network error: ' + error.message);
+            }
+        });
+
+        function startStatusMonitoring() {
+            statusCheckInterval = setInterval(checkWorkflowStatus, 2000);
+            checkWorkflowStatus(); // Check immediately
+        }
+
+        async function checkWorkflowStatus() {
+            if (!currentWorkflowId) return;
+            
+            try {
+                const response = await fetch(`/workflow_status/${currentWorkflowId}`);
+                const status = await response.json();
+                
+                updateStatusDisplay(status);
+                
+                // Update workflow step indicators
+                updateWorkflowSteps(status.stage);
+                
+                // Check if workflow is ready for review
+                if (status.stage === 'awaiting_review') {
+                    clearInterval(statusCheckInterval);
+                    showReviewSection();
+                }
+                
+                // Check if workflow is completed
+                if (status.stage === 'completed' || status.stage === 'failed') {
+                    clearInterval(statusCheckInterval);
+                    showFinalResults();
+                }
+                
+            } catch (error) {
+                console.error('Status check failed:', error);
+            }
+        }
+
+        function updateStatusDisplay(status) {
+            const statusEl = document.getElementById('current-status');
+            const detailsEl = document.getElementById('workflow-details');
+            
+            let statusText = '';
+            let statusClass = 'status-running';
+            
+            switch (status.stage) {
+                case 'scraping_job':
+                    statusText = 'Scraping job details...';
+                    break;
+                case 'job_scraped':
+                    statusText = 'Job details extracted successfully';
+                    break;
+                case 'tailoring_application':
+                    statusText = 'AI tailoring application materials...';
+                    break;
+                case 'application_tailored':
+                    statusText = 'Application tailored successfully';
+                    break;
+                case 'awaiting_review':
+                    statusText = 'Ready for human review';
+                    statusClass = 'status-awaiting';
+                    break;
+                case 'applying':
+                    statusText = 'Submitting application to YC...';
+                    break;
+                case 'completed':
+                    statusText = 'Workflow completed successfully!';
+                    statusClass = 'status-completed';
+                    break;
+                case 'failed':
+                    statusText = 'Workflow failed';
+                    statusClass = 'status-failed';
+                    break;
+                default:
+                    statusText = 'Processing...';
+            }
+            
+            statusEl.className = `status-indicator ${statusClass}`;
+            statusEl.innerHTML = statusClass === 'status-running' ? 
+                `<span class="loading-spinner"></span>${statusText}` : statusText;
+            
+            // Show job details if available
+            if (status.job_details) {
+                detailsEl.innerHTML = `
+                    <div class="review-content">
+                        <h4>📋 Job Details</h4>
+                        <p><strong>Company:</strong> ${status.job_details.company}</p>
+                        <p><strong>Position:</strong> ${status.job_details.position}</p>
+                        <p><strong>Location:</strong> ${status.job_details.location}</p>
+                    </div>
+                `;
+            }
+            
+            // Show error if failed
+            if (status.error_message) {
+                document.getElementById('error-display').innerHTML = `
+                    <div style="background: var(--error-red); color: white; padding: 1rem; border-radius: 6px;">
+                        <strong>Error:</strong> ${status.error_message}
+                    </div>
+                `;
+                document.getElementById('error-display').classList.remove('hidden');
+            }
+        }
+
+        function updateWorkflowSteps(stage) {
+            // Reset all steps
+            document.querySelectorAll('.workflow-step').forEach(step => {
+                step.className = 'workflow-step';
+            });
+            
+            // Update based on current stage
+            const stepMapping = {
+                'scraping_job': 'step-scraping',
+                'job_scraped': 'step-scraping',
+                'tailoring_application': 'step-tailoring',
+                'application_tailored': 'step-tailoring',
+                'awaiting_review': 'step-review',
+                'approved': 'step-review',
+                'applying': 'step-submission',
+                'completed': 'step-submission',
+                'failed': null
+            };
+            
+            const completedStages = ['job_scraped', 'application_tailored', 'approved', 'completed'];
+            const currentStep = stepMapping[stage];
+            
+            if (currentStep) {
+                if (completedStages.includes(stage)) {
+                    document.getElementById(currentStep).classList.add('completed');
+                } else {
+                    document.getElementById(currentStep).classList.add('active');
+                }
+            }
+            
+            // Mark previous steps as completed
+            if (stage === 'tailoring_application' || stage === 'application_tailored' || 
+                stage === 'awaiting_review' || stage === 'approved' || stage === 'applying' || stage === 'completed') {
+                document.getElementById('step-scraping').classList.add('completed');
+            }
+            if (stage === 'awaiting_review' || stage === 'approved' || stage === 'applying' || stage === 'completed') {
+                document.getElementById('step-tailoring').classList.add('completed');
+            }
+            if (stage === 'applying' || stage === 'completed') {
+                document.getElementById('step-review').classList.add('completed');
+            }
+            if (stage === 'completed') {
+                document.getElementById('step-submission').classList.add('completed');
+            }
+        }
+
+        async function showReviewSection() {
+            try {
+                const response = await fetch(`/review_application/${currentWorkflowId}`);
+                const reviewData = await response.json();
+                
+                if (response.ok) {
+                    document.getElementById('review-section').classList.remove('hidden');
+                    displayReviewContent(reviewData);
+                } else {
+                    alert('Error loading review data: ' + reviewData.error);
+                }
+            } catch (error) {
+                alert('Failed to load review data: ' + error.message);
+            }
+        }
+
+        function displayReviewContent(reviewData) {
+            const contentEl = document.getElementById('review-content');
+            const app = reviewData.tailored_application;
+            const job = reviewData.job_details;
+            
+            contentEl.innerHTML = `
+                <div class="review-content">
+                    <div class="review-section">
+                        <h4>🏢 Job Information</h4>
+                        <p><strong>Company:</strong> ${job.company}</p>
+                        <p><strong>Position:</strong> ${job.position}</p>
+                        <p><strong>Location:</strong> ${job.location}</p>
+                        <p><strong>Compensation:</strong> ${job.compensation}</p>
+                    </div>
+                    
+                    <div class="review-section">
+                        <h4>📝 Cover Letter <span style="font-size: 0.8em; color: #666;">✏️ Editable</span></h4>
+                        <textarea id="cover-letter-edit" class="edit-textarea" style="height: 200px;">${app.cover_letter}</textarea>
+                        <div class="character-count">
+                            <span id="cover-letter-count">${app.cover_letter.length}</span> characters
+                        </div>
+                    </div>
+                    
+                    <div class="review-section">
+                        <h4>💬 Application Message <span style="font-size: 0.8em; color: #666;">✏️ Editable</span></h4>
+                        <textarea id="application-message-edit" class="edit-textarea" style="height: 150px;">${app.application_message}</textarea>
+                        <div class="character-count">
+                            <span id="application-message-count">${app.application_message.length}</span> characters
+                        </div>
+                    </div>
+                    
+                    <div class="review-section">
+                        <div class="edit-instructions">
+                            <h5>✏️ Live Editing</h5>
+                            <p>
+                                Edit the cover letter and application message above. Changes are automatically saved when you click "Save Changes" below.
+                            </p>
+                        </div>
+                        <button id="save-changes-btn" onclick="saveApplicationChanges()" class="btn btn-success" style="margin-right: 1rem;">
+                            💾 Save Changes
+                        </button>
+                        <span id="save-status" class="save-status"></span>
+                    </div>
+                    
+                    <div class="review-section">
+                        <h4>🏆 Key Achievements</h4>
+                        <ul>
+                            ${app.key_achievements.map(achievement => `<li>${achievement}</li>`).join('')}
+                        </ul>
+                    </div>
+                    
+                    <div class="review-section">
+                        <h4>💼 Relevant Experience</h4>
+                        <ul>
+                            ${app.relevant_experience.map(exp => `<li>${exp}</li>`).join('')}
+                        </ul>
+                    </div>
+                    
+                    <div class="review-section">
+                        <h4>🎯 Why This Company</h4>
+                        <p>${app.why_this_company}</p>
+                    </div>
+                    
+                    <div class="review-section">
+                        <h4>💡 Why This Role</h4>
+                        <p>${app.why_this_role}</p>
+                    </div>
+                    
+                    <div class="review-section">
+                        <h4>🤖 AI Confidence Score</h4>
+                        <div class="confidence-score">${(app.ai_confidence_score * 100).toFixed(1)}%</div>
+                        <p><em>${app.reasoning}</em></p>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('review-actions').classList.remove('hidden');
+            
+            // Add character counting listeners
+            setupCharacterCounting();
+        }
+
+        function setupCharacterCounting() {
+            const coverLetterEdit = document.getElementById('cover-letter-edit');
+            const applicationMessageEdit = document.getElementById('application-message-edit');
+            const coverLetterCount = document.getElementById('cover-letter-count');
+            const applicationMessageCount = document.getElementById('application-message-count');
+            
+            coverLetterEdit.addEventListener('input', function() {
+                coverLetterCount.textContent = this.value.length;
+            });
+            
+            applicationMessageEdit.addEventListener('input', function() {
+                applicationMessageCount.textContent = this.value.length;
+            });
+        }
+
+        async function saveApplicationChanges() {
+            const coverLetter = document.getElementById('cover-letter-edit').value;
+            const applicationMessage = document.getElementById('application-message-edit').value;
+            const saveBtn = document.getElementById('save-changes-btn');
+            const saveStatus = document.getElementById('save-status');
+            
+            if (!coverLetter.trim() || !applicationMessage.trim()) {
+                saveStatus.innerHTML = '<span style="color: var(--error-red);">❌ Cover letter and application message cannot be empty</span>';
+                return;
+            }
+            
+            // Disable button and show saving status
+            saveBtn.disabled = true;
+            saveBtn.textContent = '💾 Saving...';
+            saveStatus.innerHTML = '<span style="color: #666;">⏳ Saving changes...</span>';
+            
+            try {
+                const response = await fetch('/update_application_content', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        workflow_id: currentWorkflowId,
+                        cover_letter: coverLetter,
+                        application_message: applicationMessage
+                    })
+                });
+                
+                const result = await response.json();
+                
+                if (response.ok) {
+                    saveStatus.innerHTML = '<span style="color: var(--success-green);">✅ Changes saved successfully!</span>';
+                    setTimeout(() => {
+                        saveStatus.innerHTML = '';
+                    }, 3000);
+                } else {
+                    saveStatus.innerHTML = '<span style="color: var(--error-red);">❌ Error: ' + result.error + '</span>';
+                }
+            } catch (error) {
+                saveStatus.innerHTML = '<span style="color: var(--error-red);">❌ Network error: ' + error.message + '</span>';
+            } finally {
+                // Re-enable button
+                saveBtn.disabled = false;
+                saveBtn.textContent = '💾 Save Changes';
+            }
+        }
+
+        async function approveApplication() {
+            const feedback = prompt('Optional feedback or notes:');
+            
+            try {
+                const response = await fetch('/approve_application', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        workflow_id: currentWorkflowId,
+                        approved: true,
+                        feedback: feedback || ''
+                    })
+                });
+                
+                const result = await response.json();
+                
+                if (response.ok) {
+                    document.getElementById('review-section').classList.add('hidden');
+                    document.getElementById('status-section').classList.remove('hidden');
+                    startStatusMonitoring(); // Resume monitoring for final submission
+                } else {
+                    alert('Error: ' + result.error);
+                }
+            } catch (error) {
+                alert('Network error: ' + error.message);
+            }
+        }
+
+        async function rejectApplication() {
+            const feedback = prompt('Please provide feedback for revision (required):');
+            
+            if (!feedback) {
+                alert('Feedback is required for rejection');
+                return;
+            }
+            
+            try {
+                const response = await fetch('/approve_application', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        workflow_id: currentWorkflowId,
+                        approved: false,
+                        feedback: feedback
+                    })
+                });
+                
+                const result = await response.json();
+                
+                if (response.ok) {
+                    alert('Application rejected. Revisions needed: ' + feedback);
+                    // Could implement revision workflow here
+                } else {
+                    alert('Error: ' + result.error);
+                }
+            } catch (error) {
+                alert('Network error: ' + error.message);
+            }
+        }
+
+        async function showFinalResults() {
+            try {
+                const response = await fetch(`/final_result/${currentWorkflowId}`);
+                const result = await response.json();
+                
+                if (response.ok) {
+                    document.getElementById('results-section').classList.remove('hidden');
+                    displayFinalResults(result);
+                } else {
+                    alert('Error loading final results: ' + result.error);
+                }
+            } catch (error) {
+                alert('Failed to load final results: ' + error.message);
+            }
+        }
+
+        function displayFinalResults(result) {
+            const contentEl = document.getElementById('results-content');
+            const isSuccess = result.stage === 'completed';
+            
+            contentEl.innerHTML = `
+                <div class="review-content">
+                    <div class="status-indicator ${isSuccess ? 'status-completed' : 'status-failed'}">
+                        ${isSuccess ? '✅ Application Successfully Submitted!' : '❌ Application Failed'}
+                    </div>
+                    
+                    ${result.job_details.company ? `
+                        <div class="review-section">
+                            <h4>📋 Application Details</h4>
+                            <p><strong>Company:</strong> ${result.job_details.company}</p>
+                            <p><strong>Position:</strong> ${result.job_details.position}</p>
+                            <p><strong>Completed:</strong> ${new Date(result.completed_at).toLocaleString()}</p>
+                        </div>
+                    ` : ''}
+                    
+                    ${result.final_result ? `
+                        <div class="review-section">
+                            <h4>📝 Submission Details</h4>
+                            <div style="background: white; padding: 1rem; border-radius: 6px; white-space: pre-wrap;">${result.final_result}</div>
+                        </div>
+                    ` : ''}
+                    
+                    ${result.error_message ? `
+                        <div class="review-section">
+                            <h4>⚠️ Error Details</h4>
+                            <div style="background: var(--error-red); color: white; padding: 1rem; border-radius: 6px;">${result.error_message}</div>
+                        </div>
+                    ` : ''}
+                    
+                    <button class="btn btn-primary" onclick="location.reload()">
+                        🔄 Start New Workflow
+                    </button>
+                </div>
+            `;
+        }
+
+        // Clean up on page unload
+        window.addEventListener('beforeunload', function() {
+            if (statusCheckInterval) {
+                clearInterval(statusCheckInterval);
+            }
+        });
+    </script>
+</body>
+</html>

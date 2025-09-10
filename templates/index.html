@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YBrowser - Y Combinator Job Automation</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --yc-orange: #ff6600;
+            --yc-orange-dark: #e55a00;
+            --yc-orange-light: #ff8533;
+            --yc-gray-50: #f9fafb;
+            --yc-gray-100: #f3f4f6;
+            --yc-gray-200: #e5e7eb;
+            --yc-gray-300: #d1d5db;
+            --yc-gray-600: #4b5563;
+            --yc-gray-700: #374151;
+            --yc-gray-800: #1f2937;
+            --yc-gray-900: #111827;
+            --success: #10b981;
+            --error: #ef4444;
+            --warning: #f59e0b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #ff6600 0%, #ff8533 100%);
+            min-height: 100vh;
+            color: var(--yc-gray-800);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            background: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: var(--yc-orange);
+            font-weight: 700;
+        }
+
+        .logo-text {
+            font-size: 32px;
+            font-weight: 700;
+            color: white;
+            letter-spacing: -0.5px;
+        }
+
+        .tagline {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 18px;
+            font-weight: 400;
+        }
+
+        .main-card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+
+        .card-header {
+            background: var(--yc-gray-50);
+            padding: 24px;
+            border-bottom: 1px solid var(--yc-gray-200);
+        }
+
+        .card-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--yc-gray-900);
+            margin-bottom: 8px;
+        }
+
+        .card-subtitle {
+            color: var(--yc-gray-600);
+            font-size: 14px;
+        }
+
+        .card-content {
+            padding: 24px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 500;
+            color: var(--yc-gray-700);
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid var(--yc-gray-300);
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.2s;
+            background: white;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--yc-orange);
+            box-shadow: 0 0 0 3px rgba(255, 102, 0, 0.1);
+        }
+
+        .form-input.error {
+            border-color: var(--error);
+        }
+
+        .form-help {
+            font-size: 12px;
+            color: var(--yc-gray-600);
+            margin-top: 4px;
+        }
+
+        .automation-types {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .automation-card {
+            border: 2px solid var(--yc-gray-200);
+            border-radius: 12px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: white;
+        }
+
+        .automation-card:hover {
+            border-color: var(--yc-orange-light);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .automation-card.selected {
+            border-color: var(--yc-orange);
+            background: rgba(255, 102, 0, 0.02);
+        }
+
+        .automation-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--yc-orange-light);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 12px;
+            color: white;
+        }
+
+        .automation-card.selected .automation-icon {
+            background: var(--yc-orange);
+        }
+
+        .automation-title {
+            font-weight: 600;
+            font-size: 16px;
+            margin-bottom: 8px;
+            color: var(--yc-gray-900);
+        }
+
+        .automation-description {
+            font-size: 13px;
+            color: var(--yc-gray-600);
+            line-height: 1.4;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 500;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: var(--yc-orange);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--yc-orange-dark);
+            transform: translateY(-1px);
+        }
+
+        .btn-primary:disabled {
+            background: var(--yc-gray-300);
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-secondary {
+            background: var(--yc-gray-100);
+            color: var(--yc-gray-700);
+        }
+
+        .btn-secondary:hover {
+            background: var(--yc-gray-200);
+        }
+
+        .progress-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+        }
+
+        .progress-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            border-radius: 16px;
+            padding: 32px;
+            min-width: 500px;
+            max-width: 600px;
+        }
+
+        .progress-header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .progress-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .progress-bar-container {
+            background: var(--yc-gray-200);
+            border-radius: 8px;
+            height: 8px;
+            margin-bottom: 16px;
+        }
+
+        .progress-bar {
+            background: var(--yc-orange);
+            height: 100%;
+            border-radius: 8px;
+            transition: width 0.3s;
+            width: 0%;
+        }
+
+        .progress-status {
+            font-size: 14px;
+            color: var(--yc-gray-600);
+            margin-bottom: 20px;
+        }
+
+        .progress-logs {
+            background: var(--yc-gray-50);
+            border-radius: 8px;
+            padding: 16px;
+            max-height: 200px;
+            overflow-y: auto;
+            font-family: 'Monaco', monospace;
+            font-size: 12px;
+            line-height: 1.4;
+        }
+
+        .log-entry {
+            margin-bottom: 4px;
+            color: var(--yc-gray-700);
+        }
+
+        .result-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1001;
+        }
+
+        .result-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            border-radius: 16px;
+            padding: 32px;
+            min-width: 500px;
+            max-width: 600px;
+            text-align: center;
+        }
+
+        .result-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            font-size: 24px;
+        }
+
+        .result-icon.success {
+            background: var(--success);
+            color: white;
+        }
+
+        .result-icon.error {
+            background: var(--error);
+            color: white;
+        }
+
+        .spinner {
+            border: 2px solid var(--yc-gray-200);
+            border-top: 2px solid var(--yc-orange);
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 14px;
+        }
+
+        .footer a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            .automation-types {
+                grid-template-columns: 1fr;
+            }
+            
+            .progress-content,
+            .result-content {
+                min-width: auto;
+                width: 90vw;
+                max-width: 400px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">
+                <div class="logo-icon">Y</div>
+                <div class="logo-text">YBrowser</div>
+            </div>
+            <div class="tagline">Automated Y Combinator Job Applications</div>
+        </div>
+
+        <div class="main-card">
+            <div class="card-header">
+                <div class="card-title">
+                    <i class="fas fa-rocket" style="color: var(--yc-orange); margin-right: 8px;"></i>
+                    Start Your Application
+                </div>
+                <div class="card-subtitle">
+                    Enter your credentials and job URL to begin automated application process
+                </div>
+            </div>
+            <div class="card-content">
+                <form id="automation-form">
+                    <div class="form-group">
+                        <label class="form-label" for="email">
+                            <i class="fas fa-envelope" style="margin-right: 4px;"></i>
+                            Y Combinator Email
+                        </label>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            name="email" 
+                            class="form-input" 
+                            placeholder="your@email.com"
+                            required
+                        >
+                        <div class="form-help">Your Y Combinator account email address</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="password">
+                            <i class="fas fa-lock" style="margin-right: 4px;"></i>
+                            Y Combinator Password
+                        </label>
+                        <input 
+                            type="password" 
+                            id="password" 
+                            name="password" 
+                            class="form-input" 
+                            placeholder="Your secure password"
+                            required
+                            autocomplete="current-password"
+                        >
+                        <div class="form-help">Your Y Combinator account password</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="api-key">
+                            <i class="fas fa-key" style="margin-right: 4px;"></i>
+                            Browser Use API Key
+                            <span style="background: var(--yc-gray-100); color: var(--yc-gray-600); font-size: 11px; padding: 2px 6px; border-radius: 4px; margin-left: 8px;">
+                                <i class="fas fa-shield-alt" style="margin-right: 2px;"></i>Protected
+                            </span>
+                        </label>
+                        <div style="position: relative;">
+                            <input 
+                                type="password" 
+                                id="api-key" 
+                                name="api_key" 
+                                class="form-input" 
+                                placeholder="bu_..."
+                                required
+                                autocomplete="new-password"
+                                style="padding-right: 45px;"
+                            >
+                            <button 
+                                type="button" 
+                                onclick="toggleApiKeyVisibility()" 
+                                style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: none; color: var(--yc-gray-600); cursor: pointer; font-size: 14px;"
+                                title="Toggle API key visibility"
+                            >
+                                <i id="api-key-toggle-icon" class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <div class="form-help">Get your API key from <a href="https://browser-use.com" target="_blank" style="color: var(--yc-orange);">browser-use.com</a></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="job-url">
+                            <i class="fas fa-link" style="margin-right: 4px;"></i>
+                            Job URL
+                        </label>
+                        <input 
+                            type="url" 
+                            id="job-url" 
+                            name="job_url" 
+                            class="form-input" 
+                            placeholder="https://www.workatastartup.com/jobs/12345"
+                            pattern="https://www\.workatastartup\.com/jobs/.*"
+                            required
+                        >
+                        <div class="form-help">Must start with https://www.workatastartup.com/jobs/</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-cogs" style="margin-right: 4px;"></i>
+                            Automation Method
+                        </label>
+                        <div class="automation-types">
+                            <div class="automation-card" data-type="email">
+                                <div class="automation-icon">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                                <div class="automation-title">Email Automation</div>
+                                <div class="automation-description">
+                                    Extract founder email and generate personalized application. Highest success rate, avoids web form issues.
+                                </div>
+                            </div>
+                            
+                            <div class="automation-card" data-type="simple">
+                                <div class="automation-icon">
+                                    <i class="fas fa-bolt"></i>
+                                </div>
+                                <div class="automation-title">Simple Web Form</div>
+                                <div class="automation-description">
+                                    Direct web form filling with minimal token usage. Quick and efficient for standard applications.
+                                </div>
+                            </div>
+                            
+                            <div class="automation-card" data-type="advanced">
+                                <div class="automation-icon">
+                                    <i class="fas fa-shield-alt"></i>
+                                </div>
+                                <div class="automation-title">Advanced Web Form</div>
+                                <div class="automation-description">
+                                    Enhanced reliability with multi-strategy error recovery. Best for complex web forms with modal issues.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" id="start-btn">
+                        <i class="fas fa-play"></i>
+                        Start Automation
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>
+                Powered by <a href="https://browser-use.com" target="_blank">Browser Use</a> & 
+                <a href="https://anthropic.com" target="_blank">Claude AI</a>
+                | Made for Y Combinator applications
+            </p>
+        </div>
+    </div>
+
+    <!-- Progress Modal -->
+    <div id="progress-modal" class="progress-modal">
+        <div class="progress-content">
+            <div class="progress-header">
+                <div class="progress-title">
+                    <i class="fas fa-cog fa-spin" style="color: var(--yc-orange); margin-right: 8px;"></i>
+                    Automation in Progress
+                </div>
+            </div>
+            <div class="progress-bar-container">
+                <div id="progress-bar" class="progress-bar"></div>
+            </div>
+            <div id="progress-status" class="progress-status">Initializing automation...</div>
+            <div class="progress-logs">
+                <div id="progress-logs"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Result Modal -->
+    <div id="result-modal" class="result-modal">
+        <div class="result-content">
+            <div id="result-icon" class="result-icon">
+                <i class="fas fa-check"></i>
+            </div>
+            <div id="result-title" class="progress-title">Automation Complete!</div>
+            <div id="result-message" class="progress-status">Your application has been processed successfully.</div>
+            <button class="btn btn-secondary" onclick="closeResultModal()">
+                <i class="fas fa-times"></i>
+                Close
+            </button>
+        </div>
+    </div>
+
+    <script>
+        let selectedAutomationType = 'email'; // Default to email (recommended)
+        let currentJobId = null;
+        let progressInterval = null;
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Pre-select email automation
+            document.querySelector('[data-type="email"]').classList.add('selected');
+            
+            // Add click handlers for automation type selection
+            document.querySelectorAll('.automation-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    document.querySelectorAll('.automation-card').forEach(c => c.classList.remove('selected'));
+                    this.classList.add('selected');
+                    selectedAutomationType = this.dataset.type;
+                });
+            });
+
+            // Form submission handler
+            document.getElementById('automation-form').addEventListener('submit', startAutomation);
+        });
+
+        async function startAutomation(e) {
+            e.preventDefault();
+
+            const formData = new FormData(e.target);
+            const data = {
+                email: formData.get('email'),
+                password: formData.get('password'),
+                api_key: formData.get('api_key'),
+                job_url: formData.get('job_url'),
+                automation_type: selectedAutomationType
+            };
+
+            // Validate job URL format
+            if (!data.job_url.startsWith('https://www.workatastartup.com/jobs/')) {
+                alert('Job URL must start with https://www.workatastartup.com/jobs/');
+                return;
+            }
+
+            // Disable form and show progress
+            document.getElementById('start-btn').disabled = true;
+            document.getElementById('start-btn').innerHTML = '<div class="spinner"></div> Starting...';
+
+            try {
+                const response = await fetch('/start_automation', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                const result = await response.json();
+
+                if (response.ok) {
+                    currentJobId = result.job_id;
+                    showProgressModal();
+                    startProgressTracking();
+                } else {
+                    throw new Error(result.error);
+                }
+            } catch (error) {
+                alert('Error starting automation: ' + error.message);
+                resetForm();
+            }
+        }
+
+        function showProgressModal() {
+            document.getElementById('progress-modal').style.display = 'block';
+        }
+
+        function hideProgressModal() {
+            document.getElementById('progress-modal').style.display = 'none';
+        }
+
+        function showResultModal(success, title, message) {
+            const modal = document.getElementById('result-modal');
+            const icon = document.getElementById('result-icon');
+            const titleEl = document.getElementById('result-title');
+            const messageEl = document.getElementById('result-message');
+
+            if (success) {
+                icon.className = 'result-icon success';
+                icon.innerHTML = '<i class="fas fa-check"></i>';
+            } else {
+                icon.className = 'result-icon error';
+                icon.innerHTML = '<i class="fas fa-times"></i>';
+            }
+
+            titleEl.textContent = title;
+            messageEl.textContent = message;
+            modal.style.display = 'block';
+        }
+
+        function closeResultModal() {
+            document.getElementById('result-modal').style.display = 'none';
+            resetForm();
+        }
+
+        function resetForm() {
+            document.getElementById('start-btn').disabled = false;
+            document.getElementById('start-btn').innerHTML = '<i class="fas fa-play"></i> Start Automation';
+        }
+
+        function startProgressTracking() {
+            progressInterval = setInterval(async () => {
+                if (!currentJobId) return;
+
+                try {
+                    const response = await fetch(`/job_status/${currentJobId}`);
+                    const progress = await response.json();
+
+                    if (response.ok) {
+                        updateProgress(progress);
+                        
+                        if (progress.status === 'completed' || progress.status === 'failed') {
+                            clearInterval(progressInterval);
+                            setTimeout(() => {
+                                hideProgressModal();
+                                showResultModal(
+                                    progress.status === 'completed',
+                                    progress.status === 'completed' ? 'Success!' : 'Failed',
+                                    progress.result || progress.message
+                                );
+                            }, 1000);
+                        }
+                    }
+                } catch (error) {
+                    console.error('Error checking progress:', error);
+                }
+            }, 1000);
+        }
+
+        function updateProgress(progress) {
+            const percentage = (progress.current_step / progress.total_steps) * 100;
+            document.getElementById('progress-bar').style.width = percentage + '%';
+            document.getElementById('progress-status').textContent = progress.message;
+
+            // Update logs
+            const logsContainer = document.getElementById('progress-logs');
+            logsContainer.innerHTML = progress.logs.map(log => 
+                `<div class="log-entry">${log}</div>`
+            ).join('');
+            logsContainer.scrollTop = logsContainer.scrollHeight;
+        }
+
+        // Toggle API key visibility
+        function toggleApiKeyVisibility() {
+            const apiKeyInput = document.getElementById('api-key');
+            const toggleIcon = document.getElementById('api-key-toggle-icon');
+            
+            if (apiKeyInput.type === 'password') {
+                apiKeyInput.type = 'text';
+                toggleIcon.className = 'fas fa-eye-slash';
+            } else {
+                apiKeyInput.type = 'password';
+                toggleIcon.className = 'fas fa-eye';
+            }
+        }
+
+        // Close modals when clicking outside
+        window.addEventListener('click', function(e) {
+            if (e.target.classList.contains('progress-modal') || e.target.classList.contains('result-modal')) {
+                if (e.target.id === 'result-modal') {
+                    closeResultModal();
+                }
+            }
+        });
+    </script>
+</body>
+</html>

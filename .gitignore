@@ -64,3 +64,5 @@ recordings/
 # Local config overrides
 config.local.*
 .local/
+
+kickstarter.md 
